@@ -855,6 +855,41 @@ header a[aria-current="page"] {
   text-transform: uppercase;
 }
 
+/* A tier with only a few sponsors shows them in a still row. */
+.logo-marquee--still {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.logo-marquee--still .logo-track {
+  display: block;
+  width: auto;
+  animation: none;
+}
+
+.logo-marquee--still .logo-set {
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-right: 0;
+}
+
+.logo-marquee--still .logo-set[aria-hidden="true"] {
+  display: none;
+}
+
+/* A tile that holds a real sponsor logo instead of placeholder text. */
+.logo-tile--logo {
+  border: 0;
+  padding: 1rem 1.25rem;
+}
+
+.logo-tile--logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .logo-marquee:hover .logo-track,
 .logo-marquee:focus-within .logo-track {
   animation-play-state: paused;
