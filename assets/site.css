@@ -806,6 +806,7 @@ header a[aria-current="page"] {
 /* Sponsor placeholders drifting by on the home page. */
 .logo-marquee {
   margin-top: 2.75rem;
+  padding: 0.5rem 0;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
     to right,
@@ -861,15 +862,19 @@ header a[aria-current="page"] {
   padding: 1rem 1.25rem;
   color: inherit;
   text-decoration: none;
+  transform-origin: center;
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease;
 }
 
 /* Sponsor logos are links to the sponsor site. */
+/* Grow the tile in place on hover, so the row does not cut its top off. */
 a.logo-tile--logo:hover,
 a.logo-tile--logo:focus-visible {
-  transform: translateY(-2px);
+  position: relative;
+  z-index: 1;
+  transform: scale(1.08);
   box-shadow: 0 0.75rem 1.5rem rgba(10, 4, 24, 0.35);
 }
 
