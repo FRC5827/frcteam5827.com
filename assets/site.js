@@ -4,18 +4,6 @@
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
-  // The footer mark draws itself. A still file replaces the animated one
-  // for visitors who ask for less motion. Media queries inside an SVG image
-  // do not see their preference.
-  if (reducedMotion) {
-    document.querySelectorAll(".footer-mark").forEach((mark) => {
-      mark.src = mark.src.replace(
-        "codepurple-wireframe.svg",
-        "codepurple-wireframe-static.svg",
-      );
-    });
-  }
-
   // The header drops in with the page.
   const header = document.querySelector("header");
   if (header && !reducedMotion) header.classList.add("rise");
