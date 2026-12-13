@@ -943,24 +943,28 @@ a.logo-tile--logo:focus-visible {
   color: var(--color-muted);
 }
 
-/* Each sponsor logo shows once. With no copies the row cannot loop, so the
-   sponsor rows stand still and wrap on narrow screens. */
 .sponsor-tier .logo-marquee {
   margin-top: 0;
-  overflow: visible;
-  -webkit-mask-image: none;
-  mask-image: none;
 }
 
-.sponsor-tier .logo-track {
-  width: auto;
-  animation: none;
+/* Each sponsor logo appears once in a set. Empty tiles fill the rest of the
+   set, so the row keeps moving without repeating a logo. Every set holds 8
+   tiles, so these times set the pixel speed: the higher the tier, the slower
+   the row. */
+.sponsor-tier--platinum .logo-track {
+  animation-duration: 128s;
 }
 
-.sponsor-tier .logo-set {
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding-right: 0;
+.sponsor-tier--gold .logo-track {
+  animation-duration: 108s;
+}
+
+.sponsor-tier--silver .logo-track {
+  animation-duration: 88s;
+}
+
+.sponsor-tier--bronze .logo-track {
+  animation-duration: 72s;
 }
 
 
