@@ -766,7 +766,7 @@ header a[aria-current="page"] {
   width: auto;
   height: clamp(5.5rem, 17vw, 13rem);
   margin-inline: auto;
-  opacity: 0.055;
+  opacity: 0.1;
 }
 
 /* The footer wave takes the colour of the section above it, so the footer's
