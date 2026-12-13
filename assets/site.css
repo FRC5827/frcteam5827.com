@@ -700,6 +700,18 @@ body {
   color: var(--dark-accent);
 }
 
+/* Light frost behind the floating bar, so page content does not show above
+   or beside it while the page scrolls. */
+header.fixed {
+  background: linear-gradient(
+    to bottom,
+    rgba(21, 10, 36, 0.45),
+    rgba(21, 10, 36, 0.18)
+  );
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
 header a[aria-current="page"] {
   background-color: var(--color-purple);
   color: #fff;
@@ -752,7 +764,7 @@ header a[aria-current="page"] {
 .footer-mark {
   display: block;
   width: auto;
-  height: clamp(5rem, 16vw, 12rem);
+  height: clamp(5.5rem, 17vw, 13rem);
   margin-inline: auto;
   opacity: 0.055;
 }
