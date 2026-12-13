@@ -748,6 +748,21 @@ header a[aria-current="page"] {
   color: var(--color-ink);
 }
 
+/* Wireframe team logo at the bottom of every footer. */
+.footer-mark {
+  display: block;
+  width: auto;
+  height: clamp(5rem, 16vw, 12rem);
+  margin-inline: auto;
+  opacity: 0.055;
+}
+
+/* The footer wave takes the colour of the section above it, so the footer's
+   dotted background shows below the curve. */
+.wave-divider.text-purple {
+  color: var(--color-purple);
+}
+
 .wave-divider.wave-ticker {
   color: var(--color-purple);
 }
@@ -890,10 +905,9 @@ a.logo-tile--logo:focus-visible {
   object-fit: contain;
 }
 
-.logo-marquee:hover .logo-track,
-.logo-marquee:focus-within .logo-track {
-  animation-play-state: paused;
-}
+/* The rows keep moving. A hover pause left the row frozen when a visitor
+   came back from a sponsor site, so nothing pauses it now except the
+   reduced motion setting below. */
 
 @keyframes logo-scroll {
   from {
