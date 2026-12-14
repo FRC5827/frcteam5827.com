@@ -704,15 +704,97 @@ body {
 }
 
 /* Light frost behind the floating bar, so page content does not show above
-   or beside it while the page scrolls. */
+   or beside it while the page scrolls. A single fading blur layer still
+   leaves a sharp copy of the page beside the blurred one, which reads as a
+   hard line. So three layers stack: strong blur near the bar, then weaker
+   blur, then nothing. Each mask fades its layer out over a long distance. */
 header.fixed {
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.header-frost {
+  position: absolute;
+  inset: 0 0 -8rem;
+  z-index: 0;
+  pointer-events: none;
   background: linear-gradient(
     to bottom,
     rgba(21, 10, 36, 0.45),
-    rgba(21, 10, 36, 0.18)
+    rgba(21, 10, 36, 0.3) 30%,
+    rgba(21, 10, 36, 0.16) 55%,
+    rgba(21, 10, 36, 0.06) 78%,
+    rgba(21, 10, 36, 0)
   );
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+}
+
+.header-frost span {
+  position: absolute;
+  inset: 0;
+}
+
+/* Keep the bar and the mobile menu above the frost. */
+header.fixed > .shell {
+  position: relative;
+  z-index: 1;
+}
+
+.header-frost__soft {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 52%,
+    rgba(0, 0, 0, 0.6) 70%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 52%,
+    rgba(0, 0, 0, 0.6) 70%,
+    transparent 100%
+  );
+}
+
+.header-frost__mid {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 34%,
+    rgba(0, 0, 0, 0.6) 52%,
+    transparent 78%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 34%,
+    rgba(0, 0, 0, 0.6) 52%,
+    transparent 78%
+  );
+}
+
+.header-frost__deep {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 18%,
+    rgba(0, 0, 0, 0.55) 36%,
+    transparent 55%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 18%,
+    rgba(0, 0, 0, 0.55) 36%,
+    transparent 55%
+  );
 }
 
 header a[aria-current="page"] {
