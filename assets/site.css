@@ -935,7 +935,7 @@ header a[aria-current="page"] {
 .logo-track {
   display: flex;
   width: max-content;
-  animation: logo-scroll 48s linear infinite;
+  animation: logo-scroll 29s linear infinite;
 }
 
 .logo-set {
@@ -1064,19 +1064,19 @@ a.logo-tile--logo:focus-visible {
    tiles, so these times set the pixel speed: the higher the tier, the slower
    the row. */
 .sponsor-tier--platinum .logo-track {
-  animation-duration: 128s;
+  animation-duration: 77s;
 }
 
 .sponsor-tier--gold .logo-track {
-  animation-duration: 108s;
+  animation-duration: 65s;
 }
 
 .sponsor-tier--silver .logo-track {
-  animation-duration: 88s;
+  animation-duration: 53s;
 }
 
 .sponsor-tier--bronze .logo-track {
-  animation-duration: 72s;
+  animation-duration: 43s;
 }
 
 
