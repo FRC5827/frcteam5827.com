@@ -105,13 +105,6 @@
   border-color: var(--org-line);
 }
 
-.org-node--strategy {
-  min-height: 118px;
-  border-style: dashed;
-  border-color: var(--org-line);
-  background: var(--color-paper);
-}
-
 .org-node--dashed {
   border-style: dashed;
 }
@@ -302,6 +295,16 @@
     width: 100%;
     max-width: 240px;
     margin-inline: auto;
+  }
+
+  /* The Strategy Lead is a lead, not an officer, so its card sits on the
+     same row as the Business Lead and the other leads. */
+  .org-branch--strategy > .org-node {
+    margin-top: calc(118px + 3.5rem);
+  }
+
+  .org-branch--strategy::before {
+    height: calc(1.75rem + 118px + 3.5rem);
   }
 
   .org-child {
@@ -746,10 +749,6 @@ header a[aria-current="page"] {
   background-color: var(--color-ink);
   color: var(--color-paper);
   border-color: var(--org-line);
-}
-
-.org-node--strategy {
-  background-color: var(--dark-surface-deep);
 }
 
 .wave-divider.text-paper {

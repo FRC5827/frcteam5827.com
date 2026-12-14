@@ -106,7 +106,8 @@
           const { leaderTitle, leaderKicker, leaderBio, leaderName, leaderPhoto } =
             button.dataset;
           roleTitle.textContent = leaderTitle;
-          roleKicker.textContent = leaderKicker;
+          roleKicker.textContent = leaderKicker || "";
+          roleKicker.hidden = !leaderKicker;
           roleBio.textContent = leaderBio;
           roleName.textContent = leaderName || "";
           if (leaderPhoto) {
