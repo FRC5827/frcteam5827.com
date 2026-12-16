@@ -34,87 +34,167 @@
       if (event.key === "Escape" && isOpen()) setOpen(false);
     });
 
-    window
-      .matchMedia("(min-width: 1024px)")
-      .addEventListener("change", (event) => {
-        if (event.matches && isOpen()) setOpen(false);
-      });
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onDesktop = (event) => {
+      if (event.matches && isOpen()) setOpen(false);
+    };
+    if (typeof desktop.addEventListener === "function") {
+      desktop.addEventListener("change", onDesktop);
+    } else if (typeof desktop.addListener === "function") {
+      desktop.addListener(onDesktop);
+    }
 
     menu.addEventListener("click", (event) => {
       if (event.target.closest("a")) setOpen(false);
     });
   }
 
-  // Sponsor rows: drag sideways with a mouse or a finger. A finger scrolls
-  // the row natively; a mouse drag sets the scroll by hand. The drift pauses
-  // while the row is held, then carries on when the visitor lets go.
+  // Sponsor rows: drag, swipe or scroll a row sideways to reach a logo
+  // without waiting for the drift. The drift animation is the timeline the
+  // row scrubs: holding the row pauses the drift, moving shifts it forward
+  // or back, and letting go starts the drift again from the new place.
   document.querySelectorAll(".logo-marquee").forEach((marquee) => {
-    let pointerId = null;
-    let manual = false;
-    let startX = 0;
-    let startScroll = 0;
-    let dragged = false;
+    const track = marquee.querySelector(".logo-track");
+    if (!track) return;
 
-    const release = (event) => {
-      if (pointerId === null || event.pointerId !== pointerId) return;
-      if (manual && marquee.hasPointerCapture(event.pointerId)) {
-        marquee.releasePointerCapture(event.pointerId);
-      }
-      pointerId = null;
-      manual = false;
-      marquee.classList.remove("is-dragging");
+    let pointerId = null;
+    let startX = 0;
+    let lastX = 0;
+    let dragged = false;
+    let manual = false;
+    let manualOffset = 0;
+    let wheelPaused = false;
+    let wheelTimer = 0;
+
+    const setWidth = () => {
+      const set = track.querySelector(".logo-set");
+      return set ? set.getBoundingClientRect().width : track.scrollWidth / 2;
     };
 
-    // Take the pointer only once the drag really starts, so a plain click
-    // still lands on the sponsor link under it.
-    const capture = (event) => {
-      if (marquee.hasPointerCapture(event.pointerId)) return;
-      marquee.setPointerCapture(event.pointerId);
+    const drift = () => {
+      if (typeof track.getAnimations !== "function") return null;
+      const animations = track.getAnimations();
+      return (
+        animations.find((a) => a.animationName === "logo-scroll") ||
+        animations[0] ||
+        null
+      );
+    };
+
+    // Positive pixels move the row forward (the logos move left).
+    const nudge = (pixels) => {
+      const width = setWidth();
+      if (!width || !pixels) return;
+      const anim = drift();
+      if (anim) {
+        const duration = Number(anim.effect.getComputedTiming().duration) || 1;
+        anim.currentTime =
+          (Number(anim.currentTime) || 0) + (pixels / width) * duration;
+        return;
+      }
+      // No drift animation (reduced motion or an old browser): move the
+      // track by hand and wrap around the end of the set.
+      if (!manual) {
+        manual = true;
+        track.style.animation = "none";
+      }
+      manualOffset = ((manualOffset + pixels) % width + width) % width;
+      track.style.transform = `translate3d(${-manualOffset}px, 0, 0)`;
+    };
+
+    const pauseDrift = () => {
+      const anim = drift();
+      if (anim && anim.playState !== "paused") anim.pause();
+    };
+
+    const resumeDrift = () => {
+      const anim = drift();
+      if (anim && anim.playState === "paused") anim.play();
+    };
+
+    const maybeResume = () => {
+      if (pointerId === null && !wheelPaused) resumeDrift();
+    };
+
+    const endPointer = (event) => {
+      if (pointerId === null || event.pointerId !== pointerId) return;
+      // A touch pointer is captured by the logo it started on; losing that
+      // capture is not the end of the drag.
+      if (event.type === "lostpointercapture" && event.target !== marquee) return;
+      const id = pointerId;
+      pointerId = null;
+      marquee.classList.remove("is-dragging");
+      maybeResume();
+      if (marquee.hasPointerCapture(id)) marquee.releasePointerCapture(id);
     };
 
     marquee.addEventListener("pointerdown", (event) => {
-      if (pointerId !== null || event.pointerType === "touch") return;
+      if (pointerId !== null) return;
+      if (event.pointerType === "mouse" && event.button !== 0) return;
       dragged = false;
-      if (event.button !== 0) return;
       pointerId = event.pointerId;
-      manual = true;
       startX = event.clientX;
-      startScroll = marquee.scrollLeft;
+      lastX = event.clientX;
+      pauseDrift();
       marquee.classList.add("is-dragging");
-      event.preventDefault();
+      if (event.pointerType !== "touch") event.preventDefault();
     });
 
     marquee.addEventListener("pointermove", (event) => {
-      if (!manual || event.pointerId !== pointerId) return;
-      const dx = event.clientX - startX;
-      if (Math.abs(dx) > 4) {
+      if (event.pointerId !== pointerId) return;
+      const dx = event.clientX - lastX;
+      if (!dragged) {
+        if (Math.abs(event.clientX - startX) <= 4) return;
         dragged = true;
-        capture(event);
+        // Take the pointer only once the drag really starts, so a plain
+        // click still lands on the sponsor link under it. Touch pointers
+        // already stay captured by the element they started on.
+        if (
+          event.pointerType !== "touch" &&
+          !marquee.hasPointerCapture(event.pointerId)
+        ) {
+          marquee.setPointerCapture(event.pointerId);
+        }
       }
-      if (!dragged) return;
-      marquee.scrollLeft = startScroll - dx;
+      lastX = event.clientX;
+      nudge(-dx);
     });
 
-    marquee.addEventListener("pointerup", release);
-    marquee.addEventListener("pointercancel", release);
-    marquee.addEventListener("lostpointercapture", release);
+    marquee.addEventListener("pointerup", endPointer);
+    marquee.addEventListener("pointercancel", endPointer);
+    marquee.addEventListener("lostpointercapture", endPointer);
 
-    // A finger scrolls the row by itself, but the browser cancels pointer
-    // events once that scroll starts. Touch events say when the finger is down.
+    // A mouse wheel or a trackpad swipe over a row scrolls the row sideways.
     marquee.addEventListener(
-      "touchstart",
-      () => {
-        dragged = false;
-        marquee.classList.add("is-dragging");
+      "wheel",
+      (event) => {
+        if (event.ctrlKey) return;
+        const dominant =
+          Math.abs(event.deltaX) > Math.abs(event.deltaY)
+            ? event.deltaX
+            : event.deltaY;
+        const unit =
+          event.deltaMode === 2
+            ? marquee.clientWidth
+            : event.deltaMode === 1
+              ? 33
+              : 1;
+        const delta = dominant * unit;
+        if (!delta) return;
+        event.preventDefault();
+        if (!wheelPaused) {
+          wheelPaused = true;
+          pauseDrift();
+        }
+        nudge(delta);
+        window.clearTimeout(wheelTimer);
+        wheelTimer = window.setTimeout(() => {
+          wheelPaused = false;
+          maybeResume();
+        }, 600);
       },
-      { passive: true },
+      { passive: false },
     );
-
-    const endTouch = (event) => {
-      if (event.touches.length === 0) marquee.classList.remove("is-dragging");
-    };
-    marquee.addEventListener("touchend", endTouch, { passive: true });
-    marquee.addEventListener("touchcancel", endTouch, { passive: true });
 
     // A drag should not open the sponsor link under the pointer.
     marquee.addEventListener(

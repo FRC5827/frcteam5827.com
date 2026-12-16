@@ -912,16 +912,16 @@ header a[aria-current="page"] {
 }
 
 /* Sponsor placeholders drifting by on the home page. */
-/* A visitor can drag a row sideways to reach a logo without waiting.
-   The row scrolls like any scroll box; the scrollbar stays hidden. */
+/* A visitor can drag, swipe or scroll a row sideways to reach a logo
+   without waiting. The script pauses the drift while the row is held and
+   starts it again when the visitor lets go. Vertical page scrolling and
+   pinch zoom stay with the browser (touch-action). */
 .logo-marquee {
   margin-top: 2.75rem;
   padding: 0.5rem 0;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
   cursor: grab;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  touch-action: pan-y pinch-zoom;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
@@ -938,19 +938,11 @@ header a[aria-current="page"] {
   );
 }
 
-.logo-marquee::-webkit-scrollbar {
-  display: none;
-}
-
 /* While a visitor holds the row, the drift stops and the pointer moves it. */
 .logo-marquee.is-dragging {
   cursor: grabbing;
   -webkit-user-select: none;
   user-select: none;
-}
-
-.logo-marquee.is-dragging .logo-track {
-  animation-play-state: paused;
 }
 
 .logo-marquee img {
