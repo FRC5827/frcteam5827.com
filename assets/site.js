@@ -45,6 +45,92 @@
     });
   }
 
+  // Sponsor rows: drag sideways with a mouse or a finger. A finger scrolls
+  // the row natively; a mouse drag sets the scroll by hand. The drift pauses
+  // while the row is held, then carries on when the visitor lets go.
+  document.querySelectorAll(".logo-marquee").forEach((marquee) => {
+    let pointerId = null;
+    let manual = false;
+    let startX = 0;
+    let startScroll = 0;
+    let dragged = false;
+
+    const release = (event) => {
+      if (pointerId === null || event.pointerId !== pointerId) return;
+      if (manual && marquee.hasPointerCapture(event.pointerId)) {
+        marquee.releasePointerCapture(event.pointerId);
+      }
+      pointerId = null;
+      manual = false;
+      marquee.classList.remove("is-dragging");
+    };
+
+    // Take the pointer only once the drag really starts, so a plain click
+    // still lands on the sponsor link under it.
+    const capture = (event) => {
+      if (marquee.hasPointerCapture(event.pointerId)) return;
+      marquee.setPointerCapture(event.pointerId);
+    };
+
+    marquee.addEventListener("pointerdown", (event) => {
+      if (pointerId !== null || event.pointerType === "touch") return;
+      dragged = false;
+      if (event.button !== 0) return;
+      pointerId = event.pointerId;
+      manual = true;
+      startX = event.clientX;
+      startScroll = marquee.scrollLeft;
+      marquee.classList.add("is-dragging");
+      event.preventDefault();
+    });
+
+    marquee.addEventListener("pointermove", (event) => {
+      if (!manual || event.pointerId !== pointerId) return;
+      const dx = event.clientX - startX;
+      if (Math.abs(dx) > 4) {
+        dragged = true;
+        capture(event);
+      }
+      if (!dragged) return;
+      marquee.scrollLeft = startScroll - dx;
+    });
+
+    marquee.addEventListener("pointerup", release);
+    marquee.addEventListener("pointercancel", release);
+    marquee.addEventListener("lostpointercapture", release);
+
+    // A finger scrolls the row by itself, but the browser cancels pointer
+    // events once that scroll starts. Touch events say when the finger is down.
+    marquee.addEventListener(
+      "touchstart",
+      () => {
+        dragged = false;
+        marquee.classList.add("is-dragging");
+      },
+      { passive: true },
+    );
+
+    const endTouch = (event) => {
+      if (event.touches.length === 0) marquee.classList.remove("is-dragging");
+    };
+    marquee.addEventListener("touchend", endTouch, { passive: true });
+    marquee.addEventListener("touchcancel", endTouch, { passive: true });
+
+    // A drag should not open the sponsor link under the pointer.
+    marquee.addEventListener(
+      "click",
+      (event) => {
+        if (!dragged) return;
+        dragged = false;
+        event.preventDefault();
+        event.stopPropagation();
+      },
+      true,
+    );
+
+    marquee.addEventListener("dragstart", (event) => event.preventDefault());
+  });
+
   // Tag the rest of the page content so it rises in as it reaches the viewport.
   if (!reducedMotion) {
     document.querySelectorAll("main section, footer").forEach((section) => {

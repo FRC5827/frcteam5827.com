@@ -912,10 +912,16 @@ header a[aria-current="page"] {
 }
 
 /* Sponsor placeholders drifting by on the home page. */
+/* A visitor can drag a row sideways to reach a logo without waiting.
+   The row scrolls like any scroll box; the scrollbar stays hidden. */
 .logo-marquee {
   margin-top: 2.75rem;
   padding: 0.5rem 0;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
@@ -930,6 +936,25 @@ header a[aria-current="page"] {
     #000 93%,
     transparent
   );
+}
+
+.logo-marquee::-webkit-scrollbar {
+  display: none;
+}
+
+/* While a visitor holds the row, the drift stops and the pointer moves it. */
+.logo-marquee.is-dragging {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.logo-marquee.is-dragging .logo-track {
+  animation-play-state: paused;
+}
+
+.logo-marquee img {
+  -webkit-user-drag: none;
 }
 
 .logo-track {
