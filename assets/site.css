@@ -90,9 +90,9 @@
   width: 100%;
   max-width: 220px;
   min-height: 100px;
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-paper);
+  border-color: var(--color-purple);
+  background: var(--color-lilac-soft);
+  color: var(--color-ink);
 }
 
 .org-node--coo {
@@ -131,7 +131,7 @@
 }
 
 .org-node--ceo .org-kicker {
-  color: rgba(247, 243, 252, 0.65);
+  color: var(--color-muted);
 }
 
 .org-title {
@@ -388,7 +388,7 @@ button.org-node:hover {
 }
 
 .org-node:focus-visible {
-  outline: 2px solid var(--dark-accent);
+  outline: 2px solid var(--color-purple);
   outline-offset: 3px;
 }
 
@@ -409,7 +409,7 @@ button.org-node:hover {
 }
 
 .mentor-card:focus-visible {
-  outline: 2px solid var(--dark-accent);
+  outline: 2px solid var(--color-purple);
   outline-offset: 3px;
 }
 
@@ -464,7 +464,7 @@ button.org-node:hover,
 }
 
 .staff-levels__group--divided {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--color-line);
   padding-top: 2rem;
 }
 
@@ -477,13 +477,13 @@ button.org-node:hover,
   padding: 0;
   border: 1px solid var(--color-line);
   border-radius: 1.5rem;
-  background-color: var(--dark-card);
-  color: var(--dark-text);
-  box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.8);
+  background-color: #fff;
+  color: var(--color-ink);
+  box-shadow: 0 40px 80px -40px rgba(86, 52, 140, 0.35);
 }
 
 .leader-dialog::backdrop {
-  background-color: rgba(9, 4, 16, 0.72);
+  background-color: rgba(101, 82, 126, 0.35);
   backdrop-filter: blur(3px);
 }
 
@@ -504,14 +504,14 @@ button.org-node:hover,
   height: 2rem;
   border: 1px solid var(--color-line);
   border-radius: 999px;
-  background-color: var(--dark-surface);
-  color: var(--dark-text);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   cursor: pointer;
 }
 
 .leader-dialog__close:hover {
-  border-color: var(--color-lilac);
-  color: var(--dark-accent);
+  border-color: var(--color-purple);
+  color: var(--color-purple);
 }
 
 .leader-dialog__photo {
@@ -528,7 +528,7 @@ button.org-node:hover,
   margin-inline: auto;
   height: auto;
   aspect-ratio: auto;
-  background-color: var(--dark-surface);
+  background-color: var(--color-paper-deep);
 }
 
 .leader-dialog__photo[hidden] {
@@ -554,14 +554,14 @@ button.org-node:hover,
   font-size: 0.58rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--dark-muted);
+  color: var(--color-muted);
 }
 
 .leader-dialog__bio {
   margin-top: 1rem;
   font-size: 0.95rem;
   line-height: 1.65;
-  color: var(--dark-muted);
+  color: var(--color-muted);
 }
 
 /* Flowing section dividers */
@@ -586,102 +586,259 @@ button.org-node:hover,
   }
 }
 
-/* Dark theme. There is no light mode. */
+/* Light theme for every page. There is no dark mode. The palette is set here
+   so the site stays light even when the device uses dark mode. */
 :root {
-  color-scheme: dark;
-  --dark-page: #120a1d;
-  --dark-surface: #1b1028;
-  --dark-surface-deep: #21142f;
-  --dark-card: #251635;
-  --dark-line: #3d2b51;
-  --dark-text: #f7f3fc;
-  --dark-muted: #c0b0d4;
-  --dark-accent: #c9aaf8;
-  --color-muted: var(--dark-muted);
-  --color-line: var(--dark-line);
+  color-scheme: light;
+  --color-white: #fff;
+  --color-paper: #f7f3fc;
+  --color-paper-deep: #efe6fa;
+  --color-ink: #2f1c4a;
+  --color-muted: #65527e;
+  --color-line: #e1d5f2;
+  --color-purple: #7b3fd4;
+  --color-purple-bright: #9a63f5;
+  --color-purple-deep: #57219f;
+  --color-lilac: #c7a8f7;
+  --color-lilac-soft: #eae0fb;
 }
 
 html,
 body {
-  background-color: var(--dark-page);
-  color: var(--dark-text);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-purple);
+  box-shadow: 0 0 0 4px rgba(123, 63, 212, 0.22);
+}
+
+::selection {
+  background-color: var(--color-purple);
+  color: #fff;
+}
+
+.skip-link {
+  background-color: var(--color-purple);
+  color: #fff;
 }
 
 .bg-paper {
-  background-color: var(--dark-surface);
+  background-color: var(--color-paper);
 }
 
 .bg-white {
-  background-color: var(--dark-card);
+  background-color: #fff;
 }
 
 .bg-paper-deep\/60 {
-  background-color: var(--dark-surface-deep);
+  background-color: rgba(239, 230, 250, 0.6);
 }
 
 .bg-line {
-  background-color: var(--dark-line);
+  background-color: var(--color-line);
+}
+
+/* Sections that used to be near-black ink now use a soft lilac. */
+.bg-ink {
+  background-color: var(--color-paper-deep);
+  color: var(--color-ink);
+}
+
+.bg-ink\/80 {
+  background-color: rgba(255, 255, 255, 0.88);
+}
+
+footer.bg-ink {
+  background-color: var(--color-paper);
+}
+
+/* The closing call-to-action band is soft lilac instead of deep purple. */
+section.bg-purple {
+  background-color: var(--color-lilac-soft);
+  color: var(--color-ink);
 }
 
 .text-ink {
-  color: var(--dark-text);
+  color: var(--color-ink);
 }
 
 .text-ink\/25 {
-  color: rgba(247, 243, 252, 0.28);
+  color: rgba(47, 28, 74, 0.36);
 }
 
 .text-ink\/30 {
-  color: rgba(247, 243, 252, 0.34);
+  color: rgba(47, 28, 74, 0.42);
 }
 
 .text-ink\/60 {
-  color: rgba(247, 243, 252, 0.64);
+  color: rgba(47, 28, 74, 0.68);
 }
 
 .text-ink\/65 {
-  color: rgba(247, 243, 252, 0.72);
+  color: rgba(47, 28, 74, 0.74);
 }
 
 .text-ink\/75 {
-  color: rgba(247, 243, 252, 0.82);
+  color: rgba(47, 28, 74, 0.82);
 }
 
-.border-ink\/10 {
-  border-color: rgba(247, 243, 252, 0.12);
+/* Text that was light on dark sections now uses dark ink on light surfaces. */
+.text-paper {
+  color: var(--color-ink);
 }
 
-.border-ink\/15 {
-  border-color: rgba(247, 243, 252, 0.18);
+.text-paper\/50 {
+  color: rgba(47, 28, 74, 0.6);
 }
 
-.border-white\/60 {
-  border-color: rgba(255, 255, 255, 0.14);
+.text-paper\/55 {
+  color: rgba(47, 28, 74, 0.66);
 }
 
-.bg-ink\/5 {
-  background-color: rgba(247, 243, 252, 0.06);
+.text-paper\/60 {
+  color: rgba(47, 28, 74, 0.72);
 }
 
-.hover\:bg-ink\/5:hover {
-  background-color: rgba(247, 243, 252, 0.06);
+.text-paper\/65 {
+  color: rgba(47, 28, 74, 0.76);
 }
 
-.hover\:text-ink:hover {
-  color: var(--dark-text);
+.text-paper\/70 {
+  color: rgba(47, 28, 74, 0.82);
+}
+
+.text-white {
+  color: var(--color-ink);
+}
+
+.text-white\/65 {
+  color: rgba(47, 28, 74, 0.72);
+}
+
+.text-white\/85 {
+  color: rgba(47, 28, 74, 0.86);
+}
+
+.text-lilac {
+  color: var(--color-purple);
+}
+
+.text-lilac\/70 {
+  color: rgba(123, 63, 212, 0.85);
+}
+
+.text-lilac-soft {
+  color: var(--color-purple);
 }
 
 .text-purple {
-  color: var(--dark-accent);
+  color: var(--color-purple);
 }
 
 .hover\:text-purple:hover,
 .group:hover .group-hover\:text-purple {
-  color: var(--dark-accent);
+  color: var(--color-purple);
+}
+
+.hover\:text-lilac:hover,
+.hover\:text-white:hover {
+  color: var(--color-purple);
+}
+
+.hover\:border-lilac:hover {
+  border-color: var(--color-purple);
+}
+
+.border-ink\/10 {
+  border-color: rgba(47, 28, 74, 0.12);
+}
+
+.border-ink\/15 {
+  border-color: rgba(47, 28, 74, 0.18);
+}
+
+.border-white\/60 {
+  border-color: var(--color-line);
+}
+
+.border-white\/10 {
+  border-color: var(--color-line);
+}
+
+.border-white\/15 {
+  border-color: rgba(123, 63, 212, 0.22);
+}
+
+.border-lilac\/10 {
+  border-color: rgba(123, 63, 212, 0.1);
+}
+
+.border-lilac\/20 {
+  border-color: rgba(123, 63, 212, 0.18);
+}
+
+.border-lilac\/30 {
+  border-color: rgba(123, 63, 212, 0.28);
+}
+
+.bg-ink\/5,
+.hover\:bg-ink\/5:hover {
+  background-color: rgba(47, 28, 74, 0.05);
+}
+
+.bg-white\/\[0\.03\] {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.bg-white\/15 {
+  background-color: rgba(123, 63, 212, 0.28);
+}
+
+.bg-lilac {
+  background-color: var(--color-purple);
+}
+
+.bg-lilac\/30 {
+  background-color: rgba(123, 63, 212, 0.28);
+}
+
+/* Soft decorative glows stay pale on the light backgrounds. */
+.bg-purple\/20 {
+  background-color: rgba(123, 63, 212, 0.1);
+}
+
+.bg-purple\/25 {
+  background-color: rgba(123, 63, 212, 0.1);
+}
+
+.bg-purple\/30 {
+  background-color: rgba(123, 63, 212, 0.35);
+}
+
+.bg-purple-deep\/25 {
+  background-color: rgba(123, 63, 212, 0.08);
+}
+
+.bg-purple-deep\/30 {
+  background-color: rgba(123, 63, 212, 0.1);
+}
+
+.from-lilac {
+  --tw-gradient-from: var(--color-purple);
+}
+
+.via-\[\#b48ef7\] {
+  --tw-gradient-via: #8b55e6;
+}
+
+.to-purple-bright {
+  --tw-gradient-to: var(--color-purple-bright);
 }
 
 .card {
-  background-color: var(--dark-card);
+  background-color: #fff;
 }
 
 .btn-solid {
@@ -693,14 +850,32 @@ body {
   background-color: var(--color-purple-deep);
 }
 
+.btn-light {
+  border: 1px solid var(--color-line);
+  background-color: #fff;
+  color: var(--color-ink);
+}
+
+.btn-ghost-light {
+  border: 1px solid rgba(123, 63, 212, 0.35);
+  background-color: rgba(255, 255, 255, 0.55);
+  color: var(--color-ink);
+}
+
+.btn-ghost-light:hover {
+  border-color: var(--color-purple);
+  background-color: #fff;
+  color: var(--color-purple);
+}
+
 .btn-outline {
-  border-color: rgba(247, 243, 252, 0.28);
-  color: var(--dark-text);
+  border-color: rgba(47, 28, 74, 0.22);
+  color: var(--color-ink);
 }
 
 .btn-outline:hover {
-  border-color: var(--dark-accent);
-  color: var(--dark-accent);
+  border-color: var(--color-purple);
+  color: var(--color-purple);
 }
 
 /* Light frost behind the floating bar, so page content does not show above
@@ -721,11 +896,11 @@ header.fixed {
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    rgba(21, 10, 36, 0.45),
-    rgba(21, 10, 36, 0.3) 30%,
-    rgba(21, 10, 36, 0.16) 55%,
-    rgba(21, 10, 36, 0.06) 78%,
-    rgba(21, 10, 36, 0)
+    rgba(247, 243, 252, 0.92),
+    rgba(247, 243, 252, 0.66) 30%,
+    rgba(247, 243, 252, 0.38) 55%,
+    rgba(247, 243, 252, 0.14) 78%,
+    rgba(247, 243, 252, 0)
   );
 }
 
@@ -803,42 +978,49 @@ header a[aria-current="page"] {
 }
 
 .ph {
-  background-color: #21142f;
-  border-color: rgba(199, 168, 247, 0.38);
+  background-color: #f1e9fc;
+  border-color: rgba(123, 63, 212, 0.32);
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(199, 168, 247, 0.12) 0 1px,
+    rgba(123, 63, 212, 0.08) 0 1px,
     transparent 1px 12px
   );
-  color: var(--color-lilac);
+  color: #5d3d88;
 }
 
 .ph--dark {
-  background-color: #241137;
-  border-color: rgba(199, 168, 247, 0.42);
+  background-color: #eae0fb;
+  border-color: rgba(123, 63, 212, 0.36);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(123, 63, 212, 0.08) 0 1px,
+    transparent 1px 12px
+  );
+  color: #5d3d88;
 }
 
 .org-panel {
-  background-color: var(--dark-surface);
+  background-color: #fff;
+  color: var(--color-ink);
 }
 
 .org-node {
-  background-color: var(--dark-card);
-  color: var(--dark-text);
+  background-color: #fff;
+  color: var(--color-ink);
 }
 
 .org-node--ceo {
-  background-color: var(--color-ink);
-  color: var(--color-paper);
-  border-color: var(--org-line);
+  background-color: var(--color-lilac-soft);
+  color: var(--color-ink);
+  border-color: var(--color-purple);
 }
 
 .wave-divider.text-paper {
-  color: var(--dark-surface);
+  color: var(--color-paper);
 }
 
 .wave-divider.text-ink {
-  color: var(--color-ink);
+  color: var(--color-paper-deep);
 }
 
 /* Wireframe team logo at the bottom of every footer. */
@@ -847,17 +1029,17 @@ header a[aria-current="page"] {
   width: auto;
   height: clamp(5.5rem, 17vw, 13rem);
   margin-inline: auto;
-  opacity: 0.1;
+  opacity: 0.14;
 }
 
 /* The footer wave takes the colour of the section above it, so the footer's
    dotted background shows below the curve. */
 .wave-divider.text-purple {
-  color: var(--color-purple);
+  color: var(--color-lilac-soft);
 }
 
 .wave-divider.wave-ticker {
-  color: var(--color-purple);
+  color: var(--color-lilac);
 }
 
 /* Real photos in the season archive. Years without a photo keep the .ph tile. */
@@ -865,7 +1047,7 @@ header a[aria-current="page"] {
   display: block;
   width: 100%;
   border-bottom: 1px solid var(--color-line);
-  background-color: var(--dark-surface-deep);
+  background-color: var(--color-paper-deep);
   object-fit: cover;
 }
 
@@ -969,7 +1151,7 @@ header a[aria-current="page"] {
   align-items: center;
   justify-content: center;
   padding: 0 1rem;
-  border: 1.5px dashed #b9a7d3;
+  border: 1.5px dashed #cdbce6;
   border-radius: 1rem;
   background: #fff;
   color: #65527e;
@@ -983,11 +1165,12 @@ header a[aria-current="page"] {
 
 /* A tile that holds a real sponsor logo instead of placeholder text. */
 .logo-tile--logo {
-  border: 0;
+  border: 1px solid var(--color-line);
   padding: 1rem 1.25rem;
   color: inherit;
   text-decoration: none;
   transform-origin: center;
+  box-shadow: 0 10px 24px -22px rgba(47, 28, 74, 0.35);
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease;
@@ -1000,11 +1183,11 @@ a.logo-tile--logo:focus-visible {
   position: relative;
   z-index: 1;
   transform: scale(1.08);
-  box-shadow: 0 0.75rem 1.5rem rgba(10, 4, 24, 0.35);
+  box-shadow: 0 0.75rem 1.5rem rgba(47, 28, 74, 0.18);
 }
 
 a.logo-tile--logo:focus-visible {
-  outline: 2px solid var(--dark-accent);
+  outline: 2px solid var(--color-purple);
   outline-offset: 3px;
 }
 
@@ -1060,7 +1243,7 @@ a.logo-tile--logo:focus-visible {
   font-size: 0.88rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--dark-text);
+  color: var(--color-ink);
 }
 
 .sponsor-tier__amount {
@@ -1104,14 +1287,14 @@ a.logo-tile--logo:focus-visible {
   gap: 1rem;
   margin-top: 2rem;
   padding: 1.5rem;
-  border: 1px solid var(--dark-line);
+  border: 1px solid var(--color-line);
   border-radius: 1.5rem;
-  background-color: var(--dark-card);
+  background-color: #fff;
 }
 
 .donate-panel p {
   max-width: 46rem;
-  color: var(--dark-text);
+  color: var(--color-ink);
   font-size: 0.98rem;
   line-height: 1.6;
 }
@@ -1132,4 +1315,14 @@ a.logo-tile--logo:focus-visible {
     gap: 1.5rem;
     padding: 1.75rem 2rem;
   }
+}
+
+/* The hero photo stack and the open mobile menu use softer shadows on the
+   light backgrounds. */
+.hero-slide {
+  box-shadow: 0 30px 60px -34px rgba(86, 52, 140, 0.32);
+}
+
+#mobile-menu.is-open {
+  box-shadow: 0 24px 50px -32px rgba(86, 52, 140, 0.32);
 }
