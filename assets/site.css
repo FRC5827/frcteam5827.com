@@ -1051,6 +1051,19 @@ header a[aria-current="page"] {
   object-fit: cover;
 }
 
+/* Real photos on the home page. */
+.home-photo {
+  display: block;
+  width: 100%;
+  background-color: var(--color-paper-deep);
+  object-fit: cover;
+}
+
+.hero-slide {
+  overflow: hidden;
+  background-color: var(--color-paper-deep);
+}
+
 /* Footer social marks: TBA and Match13 use their logos, tinted by the link. */
 .brand-mark {
   display: block;
