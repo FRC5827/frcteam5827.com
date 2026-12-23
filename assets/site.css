@@ -1038,10 +1038,6 @@ header a[aria-current="page"] {
   color: var(--color-lilac-soft);
 }
 
-.wave-divider.wave-ticker {
-  color: var(--color-lilac);
-}
-
 /* Real photos in the season archive. Years without a photo keep the .ph tile. */
 .robot-photo {
   display: block;
